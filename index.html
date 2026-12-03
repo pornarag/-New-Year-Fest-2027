@@ -110,9 +110,9 @@
                 <i data-lucide="shield-check" class="w-6 h-6"></i>
             </div>
             <h3 class="text-lg font-bold text-slate-800 mb-1">เข้าสู่ระบบแอดมิน (คณะกรรมการ)</h3>
-            <p class="text-xs text-slate-500 mb-4">กรุณากรอกรหัส PIN 4 หลัก เพื่อดูรายชื่อผู้เสนอ-กลุ่มงาน และจัดการข้อมูล</p>
+            <p class="text-xs text-slate-500 mb-4">กรอกรหัส PIN เพื่อดูรายชื่อผู้เสนอ-กลุ่มงาน และจัดการข้อมูล<br>(รหัสเริ่มต้น: <span class="text-pink-600 font-mono font-bold">1234</span>)</p>
             <form onsubmit="verifyAdminPin(event)" class="space-y-4">
-                <input type="password" id="admin-pin-input" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="••••" required
+                <input type="password" id="admin-pin-input" maxlength="6" inputmode="numeric" placeholder="••••" required
                     class="w-full text-center tracking-[0.5em] text-2xl font-bold px-4 py-3 rounded-xl bg-slate-50 border-2 border-purple-200 text-purple-700 focus:outline-none focus:border-pink-500">
                 <div class="flex gap-2">
                     <button type="button" onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-medium transition">
@@ -120,37 +120,6 @@
                     </button>
                     <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-500 text-white font-bold text-sm shadow-md transition">
                         เข้าสู่ระบบ
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Change Admin PIN Modal -->
-    <div id="change-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-md p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 border-2 border-purple-200 text-center shadow-2xl">
-            <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center text-white shadow-md">
-                <i data-lucide="key-round" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-bold text-slate-800 mb-1">เปลี่ยนรหัสผ่านแอดมิน (PIN)</h3>
-            <p class="text-xs text-slate-500 mb-4">กำหนดรหัส PIN ตัวเลข 4 หลักใหม่สำหรับเข้าหน้าแอดมิน (มีผลทันทีทุกเครื่อง)</p>
-            <form onsubmit="saveNewAdminPin(event)" class="space-y-3.5 text-left">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">รหัส PIN ใหม่ (ตัวเลข 4 หลัก)</label>
-                    <input type="password" id="new-pin-input" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="••••" required
-                        class="w-full text-center tracking-[0.5em] text-xl font-bold px-4 py-2.5 rounded-xl bg-slate-50 border-2 border-purple-200 text-purple-700 focus:outline-none focus:border-pink-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">ยืนยันรหัส PIN ใหม่อีกครั้ง</label>
-                    <input type="password" id="confirm-new-pin-input" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="••••" required
-                        class="w-full text-center tracking-[0.5em] text-xl font-bold px-4 py-2.5 rounded-xl bg-slate-50 border-2 border-purple-200 text-purple-700 focus:outline-none focus:border-pink-500">
-                </div>
-                <div class="flex gap-2 pt-2">
-                    <button type="button" onclick="closeChangePinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-medium transition">
-                        ยกเลิก
-                    </button>
-                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-sm shadow-md transition">
-                        บันทึกรหัสใหม่
                     </button>
                 </div>
             </form>
@@ -236,10 +205,6 @@
                         <button id="btn-toggle-status" onclick="toggleSubmissionLock()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-600 text-white shadow transition flex items-center gap-1.5">
                             <i data-lucide="trophy" class="w-4 h-4"></i>
                             <span id="btn-toggle-status-text">ปิดรับข้อเสนอ & ประกาศผล Top 5</span>
-                        </button>
-                        <button onclick="openChangePinModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-100 hover:bg-indigo-200 text-indigo-800 transition flex items-center gap-1.5">
-                            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
-                            <span>เปลี่ยนรหัสผ่าน PIN</span>
                         </button>
                         <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-700 transition">
                             ล็อกหน้าแอดมิน
@@ -537,8 +502,7 @@
             appId: ""
         };
 
-        const DEFAULT_ADMIN_PIN = "8888"; // รหัส PIN เริ่มต้นของแอดมิน (สามารถกดเปลี่ยนได้ในหน้าแอดมิน)
-        let currentAdminPin = DEFAULT_ADMIN_PIN;
+        const ADMIN_PIN = "1234"; // รหัสผ่านสำหรับแอดมิน (เปลี่ยนได้ตามต้องการ)
         // กำหนดปิดรับข้อเสนอ: วันศุกร์ที่ 11 ธันวาคม 2569 เวลา 23:59:59 (+07:00)
         const DEADLINE_TIMESTAMP = new Date("2026-12-11T23:59:59+07:00").getTime();
 
@@ -721,16 +685,12 @@
                 const savedClosed = localStorage.getItem(`ny_closed_${appId}`);
                 const savedMySub = localStorage.getItem(`ny_mysub_${appId}`);
                 const savedLikes = localStorage.getItem(`ny_likes_${appId}`);
-                const savedPin = localStorage.getItem(`ny_admin_pin_${appId}`);
 
                 themeGroups = savedGroups ? JSON.parse(savedGroups) : [];
                 allSubmissions = savedSubs ? JSON.parse(savedSubs) : [];
                 isForceClosedByAdmin = savedClosed === 'true';
                 mySubmissionRecord = savedMySub ? JSON.parse(savedMySub) : null;
                 likedGroupIdsMemory = savedLikes ? JSON.parse(savedLikes) : [];
-                if (savedPin && /^\d{4}$/.test(savedPin)) {
-                    currentAdminPin = savedPin;
-                }
             } catch (e) {
                 themeGroups = [];
                 allSubmissions = [];
@@ -743,7 +703,6 @@
                 localStorage.setItem(`ny_groups_${appId}`, JSON.stringify(themeGroups));
                 localStorage.setItem(`ny_subs_${appId}`, JSON.stringify(allSubmissions));
                 localStorage.setItem(`ny_closed_${appId}`, String(isForceClosedByAdmin));
-                localStorage.setItem(`ny_admin_pin_${appId}`, currentAdminPin);
                 if (mySubmissionRecord) {
                     localStorage.setItem(`ny_mysub_${appId}`, JSON.stringify(mySubmissionRecord));
                 } else {
@@ -768,18 +727,18 @@
 
         // =========================================================================
         // 4. FIRESTORE REAL-TIME LISTENERS
-            // Meta Config (Force closed status & Admin PIN)
+        // =========================================================================
+        function setupRealtimeListeners() {
+            if (!db || !currentUser) return;
+
+            // Meta Config (Force closed status)
             const metaDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'survey_meta', 'config');
             onSnapshot(metaDocRef, async (snap) => {
                 if (snap.exists()) {
-                    const data = snap.data();
-                    isForceClosedByAdmin = Boolean(data.isForceClosed);
-                    if (data.adminPin && /^\d{4}$/.test(String(data.adminPin))) {
-                        currentAdminPin = String(data.adminPin);
-                    }
+                    isForceClosedByAdmin = Boolean(snap.data().isForceClosed);
                     renderAll();
                 } else {
-                    await setDoc(metaDocRef, { isForceClosed: false, adminPin: DEFAULT_ADMIN_PIN });
+                    await setDoc(metaDocRef, { isForceClosed: false });
                 }
             });
 
@@ -1103,7 +1062,7 @@
         window.verifyAdminPin = function(e) {
             e.preventDefault();
             const val = document.getElementById('admin-pin-input').value.trim();
-            if (val === currentAdminPin) {
+            if (val === ADMIN_PIN) {
                 isAdminUnlocked = true;
                 sessionStorage.setItem(`ny_admin_${appId}`, 'true');
                 closePinModal();
@@ -1112,57 +1071,7 @@
                 renderAll();
                 showToast("เข้าสู่โหมดแอดมินสำเร็จ 🔓", "success");
             } else {
-                showToast("รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง", "error");
-                document.getElementById('admin-pin-input').value = '';
-                document.getElementById('admin-pin-input').focus();
-            }
-        };
-
-        window.openChangePinModal = function() {
-            if (!isAdminUnlocked) return;
-            document.getElementById('new-pin-input').value = '';
-            document.getElementById('confirm-new-pin-input').value = '';
-            const modal = document.getElementById('change-pin-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            lucide.createIcons();
-            setTimeout(() => document.getElementById('new-pin-input').focus(), 100);
-        };
-
-        window.closeChangePinModal = function() {
-            document.getElementById('change-pin-modal').classList.add('hidden');
-            document.getElementById('change-pin-modal').classList.remove('flex');
-        };
-
-        window.saveNewAdminPin = async function(e) {
-            e.preventDefault();
-            if (!isAdminUnlocked) return;
-
-            const newPin = document.getElementById('new-pin-input').value.trim();
-            const confirmPin = document.getElementById('confirm-new-pin-input').value.trim();
-
-            if (!/^\d{4}$/.test(newPin)) {
-                showToast("กรุณากำหนดรหัส PIN เป็นตัวเลข 4 หลักเท่านั้น", "warning");
-                return;
-            }
-            if (newPin !== confirmPin) {
-                showToast("รหัส PIN ทั้ง 2 ช่องไม่ตรงกัน กรุณากรอกใหม่", "error");
-                return;
-            }
-
-            currentAdminPin = newPin;
-            try {
-                if (useOfflineFallback) {
-                    saveLocalFallbackState();
-                } else if (currentUser) {
-                    const metaDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'survey_meta', 'config');
-                    await setDoc(metaDocRef, { adminPin: newPin }, { merge: true });
-                }
-                closeChangePinModal();
-                showToast("เปลี่ยนรหัสผ่านแอดมินเรียบร้อยแล้ว (มีผลทันทีทุกเครื่อง) 🔐", "success");
-            } catch (err) {
-                console.error("Failed to update admin PIN:", err);
-                showToast("เกิดข้อผิดพลาดในการบันทึกรหัส PIN ใหม่", "error");
+                showToast("รหัส PIN ไม่ถูกต้อง (รหัสเริ่มต้น 1234)", "error");
             }
         };
 
